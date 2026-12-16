@@ -1,0 +1,31 @@
+name: Extract Android Project
+
+on:
+  push:
+    paths:
+      - 'JKInventory-Android-Source-v1.zip'
+      - '.github/workflows/unpack.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          unzip -o JKInventory-Android-Source-v1.zip -d extracted
+          cp -R extracted/JKInventory/. .
+          rm -rf extracted
+          rm JKInventory-Android-Source-v1.zip
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract JK Inventory Android project"
+          git push
